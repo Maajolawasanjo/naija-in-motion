@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Naija in Motion by Ma'ajo Lawasanjo (@maajolawasanjo). MIT License. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Ma'ajo Lawasanjo (@maajolawasanjo)">
+<title>Naija in Motion</title>
+<meta name="description" content="Interactive 3D atlas of Nigeria. Scroll through a short story, then click any state to open its local government areas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="story" id="story"><div class="stage" id="stage">
+<canvas id="cv" aria-label="Interactive 3D map of Nigeria. Drag to rotate, click a state to zoom in."></canvas>
+<header class="top"><h1>Naija in Motion<small>by Ma'ajo Lawasanjo (@maajolawasanjo)</small></h1><input id="q" list="sl" placeholder="Find a state" aria-label="Find a state"><datalist id="sl"></datalist></header>
+<aside class="card" id="card"><h2 id="ct"></h2><p id="cp"></p><div class="dots" id="dots"></div></aside>
+<div id="leg"></div>
+<nav class="layers" id="layers" aria-label="Map layers"><button data-l="zones">Zones</button><button data-l="pop">Population</button><button data-l="tech">Tech hubs</button><i class="sp"></i><button data-a="names" aria-pressed="false">Names</button><button data-a="spin" aria-pressed="false">Spin</button><button data-a="tour" aria-pressed="false">Tour</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="reset">Reset</button></nav>
+<div class="hint" id="hint">Scroll to begin · drag to rotate · click a state</div>
+<p class="src">© 2026 Ma'ajo Lawasanjo (@maajolawasanjo). MIT License. Boundaries: Natural Earth, simplified. LGA areas are approximate, built from ward locations. Population figures are rounded estimates.</p>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+<div class="tip" id="tip"></div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
