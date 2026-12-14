@@ -47,3 +47,11 @@ LGA borders and km² figures are estimates built from ward points, not official 
 ## License
 
 MIT License. Copyright (c) 2026 Ma'ajo Lawasanjo (@maajolawasanjo). See `LICENSE`.
+
+## Population data
+
+Nigeria has had no census since 2006, so every state figure is an estimate. Each state shows a range that spans two families of estimates: World Bank-based figures (Wikipedia, Legit.ng, NBS bulletins) and NPC-style 2026 projections built on the 2006 census (compiled by currentaffairs.com.ng). Map heights, colours and rankings use the NPC-style projection. The NPC-style total (about 259.6 million) is higher than the UN estimate for Nigeria (about 242-244 million, via World Population Review), so treat the upper figures as optimistic. Lagos ranges from about 13.4 million (World Bank-based) to 17.8 million (urban-area estimates).
+
+## More data notes
+
+State areas come from Wikipedia's list of states by area. The 'largest urban area' line uses the UN World Urbanization Prospects 2025 city list (via StatisticsTimes, 2026 estimates), which counts built-up urban areas, so city figures differ from other sources. Gombe has no listed city. Sound is generated in the browser (Web Audio) with no audio files, and can be switched off with the Sound button.

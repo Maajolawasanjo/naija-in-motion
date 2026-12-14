@@ -6,6 +6,13 @@
 <meta name="author" content="Ma'ajo Lawasanjo (@maajolawasanjo)">
 <title>Naija in Motion</title>
 <meta name="description" content="Interactive 3D atlas of Nigeria. Scroll through a short story, then click any state to open its local government areas.">
+<meta name="theme-color" content="#0e1630">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naija in Motion: interactive 3D map of Nigeria">
+<meta property="og:description" content="Scroll through a story, open any state and its LGAs, compare states, take the state quiz and share your state card.">
+<meta property="og:url" content="https://naija-in-motion.vercel.app/">
+<meta property="og:image" content="https://naija-in-motion.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.ico">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -17,10 +24,14 @@
 <body>
 <div class="story" id="story"><div class="stage" id="stage">
 <canvas id="cv" aria-label="Interactive 3D map of Nigeria. Drag to rotate, click a state to zoom in."></canvas>
-<header class="top"><h1>Naija in Motion<small>by Ma'ajo Lawasanjo (@maajolawasanjo)</small></h1><input id="q" list="sl" placeholder="Find a state" aria-label="Find a state"><datalist id="sl"></datalist></header>
+<header class="top"><h1>Naija in Motion<small>by Ma'ajo Lawasanjo (@maajolawasanjo)</small></h1><input id="q" name="state-search" autocomplete="off" autocapitalize="off" spellcheck="false" list="sl" placeholder="Find state" aria-label="Find a state"><datalist id="sl"></datalist></header>
+<button class="ban" id="ban" hidden></button>
+<div class="quiz" id="quiz" hidden></div>
+<canvas id="fx"></canvas><div class="rv" id="rv"></div>
+<div class="pick" id="pick" hidden><div class="pk"><h3>Where are you from?</h3><input id="pq" name="state-pick" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search your state" aria-label="Search your state"><div class="pg" id="pg"></div><button class="btn" id="px">Close</button></div></div>
 <aside class="card" id="card"><h2 id="ct"></h2><p id="cp"></p><div class="dots" id="dots"></div></aside>
 <div id="leg"></div>
-<nav class="layers" id="layers" aria-label="Map layers"><button data-l="zones">Zones</button><button data-l="pop">Population</button><button data-l="tech">Tech hubs</button><i class="sp"></i><button data-a="names" aria-pressed="false">Names</button><button data-a="spin" aria-pressed="false">Spin</button><button data-a="tour" aria-pressed="false">Tour</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="reset">Reset</button></nav>
+<nav class="layers" id="layers" aria-label="Map layers"><button data-l="zones">Zones</button><button data-l="pop">Population</button><button data-l="tech">Tech hubs</button><i class="sp"></i><button data-a="mine" aria-pressed="false">My state</button><button data-a="quiz" id="qb" aria-pressed="false">Quiz</button><button data-a="sound" aria-pressed="true">Sound</button><button data-a="names" aria-pressed="false">Names</button><button data-a="spin" aria-pressed="false">Spin</button><button data-a="tour" aria-pressed="false">Tour</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="reset">Reset</button></nav>
 <div class="hint" id="hint">Scroll to begin · drag to rotate · click a state</div>
 <p class="src">© 2026 Ma'ajo Lawasanjo (@maajolawasanjo). MIT License. Boundaries: Natural Earth, simplified. LGA areas are approximate, built from ward locations. Population figures are rounded estimates.</p>
 <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -28,6 +39,7 @@
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="assets/data.js"></script>
+<script src="assets/facts.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
